@@ -1,34 +1,37 @@
-
 import s from './App.module.css'
 import { api } from './constants/api'
 import { useState, useEffect } from 'react'
-import bg from '/logo.png'
+import logo from '/logo.png'
 
 function App() {
-  const[data, setData] = useState([])
+  const [data, setData] = useState([])
+
   useEffect(() => {
-    api.get(`/character`).then((response) =>{
+    api.get(`/character`).then((response) => {
       setData(response.data.results)
-      console.log.data
-    }).catch((erro) =>{
-      console.error("deu ruim!!!", erro)
+    }).catch((error) => {
+      console.error("Deu ruim!!!", error)
     })
   }, [])
   
 
   return (
     <>
-      <img className={s.logo} src={logo} alt="logo rick and mory" />
+      <img className={s.logo} src={logo} alt="Logo Rick and Morty" />
       <div>
-        <label > seaarch name</label>
-        <input type="text" placeholder='type the name yuo whant' />
+        <label>Search name</label>
+        <input type="text" placeholder='Type the name you want'/>
       </div>
       <main>
-        {data.map((item, index) =>{
+        {data.map((item, index) => {
           return(
             <div>
-              <h2>{item.name}</h2>
               <img src={item.image} alt="" />
+              <h4>{item.name}</h4>
+              <p>{item.especies}</p>
+              {item.status ==="Dead" ? "☠️": item.status === "Alive" ? "😊":<h3>{item.status}</h3>}
+              <p>Origin: {item.origin.name}</p>
+
             </div>
           )
         })}
