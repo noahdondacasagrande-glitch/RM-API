@@ -10,3 +10,19 @@ body{
     background-attachment: fixed;
 
 }
+main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 50px;
+    flex-wrap: wrap;
+    color: white;
+}
+#pesquisa{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px;
+    font-size: x-large;
+}
